@@ -1,0 +1,20 @@
+# Default deny. Only the public sample and source files belong in this repository.
+*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/index.html
+!/app.js
+!/ledger.js
+!/style.css
+!/sample-data.js
+!/assets/
+!/assets/sample.pdf
+!/assets/preview.png
+!/tools/
+!/tools/build_samples.py
+!/tools/check_release.py
+!/tools/requirements.txt
+!/tests/
+!/tests/ledger.test.js
+!/tests/test_samples.py

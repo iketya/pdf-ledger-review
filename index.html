@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ledger Lens · 明細レビュー</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script defer src="sample-data.js"></script>
+  <script defer src="ledger.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9ce9cd"/><path d="M9 8h14v16H9zM13 12h6m-6 4h6m-6 4h3" stroke="#103b3d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ledger Lens</div>
+    <span class="demo">オフラインデモ</span>
+    <button id="history">操作履歴 <span id="events">0</span></button>
+    <button id="reset">最初に戻す</button>
+  </nav></header>
+  <main class="wrap">
+    <div class="hero">
+      <div><p class="eyebrow">REVIEW WORKSPACE</p><h1>明細の確認</h1>
+      <p>架空の領収書とカード明細を見比べて、仕訳を作成します。</p></div>
+      <div class="export"><div><small>確認済みの合計</small><strong id="sum"></strong></div>
+        <button class="primary" id="export">↓&nbsp; CSV出力</button></div>
+    </div>
+    <div class="workspace">
+      <section class="panel list" aria-label="明細一覧">
+        <div class="tabs" id="tabs"></div>
+        <div class="table"><div class="cols"><span>取引先・日付</span><span>金額</span><span>状態</span></div>
+          <div id="rows"></div>
+        </div>
+        <div class="listFooter"><span id="progress"></span><button id="batch">まとめて確認</button></div>
+      </section>
+      <section class="panel detail" id="detail" aria-label="選択した明細"></section>
+    </div>
+    <footer>サンプル専用 · 外部送信なし · 変更はこのタブ内のみ保持されます。再読み込みで初期状態に戻ります。</footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2><div id="modalBody"></div>
+    <div class="actions"><button id="cancel">閉じる</button><button class="primary" id="proceed">実行</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
